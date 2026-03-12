@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+{% block title %}Review Booking{% endblock %}
+
+{% block content %}
+<div class="glass-card" style="max-width: 600px; margin: 2rem auto;">
+    <h2 class="text-center mb-4" style="color: var(--primary);">Review Your Booking</h2>
+    
+    <div style="background: rgba(255,255,255,0.5); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+        {% if entity_type == 'transport' %}
+            <h3><i class="fa-solid fa-plane"></i> Transport Details</h3>
+            <hr style="margin: 1rem 0; border: 0; border-top: 1px solid var(--gray);">
+            <p><strong>Mode:</strong> {{ entity.Type }}</p>
+            <p><strong>Route:</strong> {{ entity.Origin }} to {{ entity.Destination }}</p>
+            <p><strong>Date:</strong> {{ entity.Date }}</p>
+            <p><strong>Price:</strong> <span class="price-tag">₹{{ entity.Price }}</span></p>
+            
+        {% elif entity_type == 'hotel' %}
+            <h3><i class="fa-solid fa-hotel"></i> Hotel Details</h3>
+            <hr style="margin: 1rem 0; border: 0; border-top: 1px solid var(--gray);">
+            <p><strong>Name:</strong> {{ entity.Name }}</p>
+            <p><strong>Location:</strong> {{ entity.Location }}</p>
+            <p><strong>Category:</strong> {{ entity.Category }}</p>
+            <p><strong>Price per night:</strong> <span class="price-tag">₹{{ entity.PricePerNight }}</span></p>
+        {% endif %}
+    </div>
+
+    <!-- Payment Simulation UI -->
+    <div style="margin-bottom: 2rem;">
+        <h4 class="mb-4">Payment Methods (Simulation)</h4>
+        <div class="grid grid-2">
+            <div style="border: 2px solid var(--primary); padding: 1rem; border-radius: 8px; text-align: center; cursor: pointer;">
+                <i class="fa-brands fa-cc-visa" style="font-size: 2rem; color: #1434CB;"></i>
+                <p>Credit Card</p>
+            </div>
+            <div style="border: 1px solid #D1D5DB; padding: 1rem; border-radius: 8px; text-align: center; cursor: pointer; opacity: 0.6;">
+                <i class="fa-brands fa-paypal" style="font-size: 2rem; color: #003087;"></i>
+                <p>PayPal</p>
+            </div>
+        </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('booking.confirm_booking') }}">
+        <input type="hidden" name="entity_id" value="{{ entity.TransportID if entity_type == 'transport' else entity.HotelID }}">
+        <input type="hidden" name="entity_type" value="{{ entity_type }}">
+        <input type="hidden" name="amount" value="{{ entity.Price if entity_type == 'transport' else entity.PricePerNight }}">
+        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1rem;">Confirm & Pay</button>
+    </form>
+</div>
+{% endblock %}

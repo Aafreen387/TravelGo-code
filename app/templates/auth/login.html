@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="glass-card" style="max-width: 450px; margin: 4rem auto; padding: 3rem;">
+    <h2 class="text-center mb-4" style="color: var(--dark); font-weight: 800; font-size: 2rem;">Welcome Back</h2>
+    <p class="text-center mb-4" style="color: var(--gray); font-weight: 500;">Login to manage your premium bookings</p>
+    
+    <form method="POST" action="{{ url_for('auth.login') }}">
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label for="email" style="font-weight: 700; color: var(--dark); margin-bottom: 0.5rem; display: block;">Email Address</label>
+            <input type="email" id="email" name="email" class="form-control" required placeholder="you@example.com">
+        </div>
+        <div class="form-group" style="margin-bottom: 2rem;">
+            <label for="password" style="font-weight: 700; color: var(--dark); margin-bottom: 0.5rem; display: block;">Password</label>
+            <input type="password" id="password" name="password" class="form-control" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1rem;">Sign In</button>
+    </form>
+    
+    <div class="text-center mt-4" style="margin-top: 2rem;">
+        <p style="color: var(--gray);">Don't have an account? <a href="{{ url_for('auth.register') }}" style="color: var(--primary); font-weight: 700; text-decoration: none;">Register here</a></p>
+    </div>
+</div>
+{% endblock %}

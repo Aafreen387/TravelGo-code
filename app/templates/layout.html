@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelGo | {% block title %}Book Your Journey{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Load FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('search.home') }}" class="logo">
+                <i class="fa-solid fa-earth-americas"></i> TravelGo
+            </a>
+            <div class="nav-links">
+                <a href="{{ url_for('search.home') }}"><i class="fa-solid fa-magnifying-glass"></i> Search</a>
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('booking.dashboard') }}"><i class="fa-solid fa-suitcase"></i> My Bookings</a>
+                    <a href="{{ url_for('auth.logout') }}" class="btn btn-outline">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-text">Login</a>
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash-alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div style="margin-bottom: 1rem; font-weight: 800; font-size: 1.5rem; color: var(--dark);">TravelGo</div>
+        <p>&copy; 2026 TravelGo. Making journeys beautiful. All rights reserved.</p>
+    </footer>
+</body>
+</html>

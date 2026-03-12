@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block title %}Hotel Results{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2>Top Hotels in {{ search_params.location }}</h2>
+    <p class="text-muted">Discover the best stay for your trip{% if search_params.category %} in the {{ search_params.category }} category{% endif %}</p>
+</div>
+
+{% if results %}
+<div class="grid grid-2">
+    {% for item in results %}
+    <div class="glass-card">
+        <img src="{{ url_for('static', filename='img/hotel.png') }}" alt="{{ item.Name }}" class="card-img">
+        <div class="card-body">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3 style="color: var(--primary);"><i class="fa-solid fa-hotel"></i> {{ item.Name }}</h3>
+                <span class="price-tag">₹{{ item.PricePerNight }}<span style="font-size: 0.9rem; font-weight: 500;">/night</span></span>
+            </div>
+            <p><strong>Category:</strong> {{ item.Category }}</p>
+            <p><strong>Available Rooms:</strong> {{ item.AvailableRooms }}</p>
+            <div class="mt-4">
+                <a href="{{ url_for('booking.review_booking', entity_type='hotel', entity_id=item.HotelID) }}" class="btn btn-primary" style="width: 100%;">Reserve Now</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="glass-card text-center" style="padding: 4rem 2rem;">
+    <i class="fa-solid fa-bed" style="font-size: 3rem; color: var(--gray); margin-bottom: 1rem;"></i>
+    <h3>No Hotels Found</h3>
+    <p class="text-muted mb-4">We couldn't find any hotels matching your search criteria.</p>
+    <a href="{{ url_for('search.home') }}" class="btn btn-outline">Modify Search</a>
+</div>
+{% endif %}
+{% endblock %}

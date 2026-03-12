@@ -1,0 +1,94 @@
+{% extends "layout.html" %}
+{% block title %}Search{% endblock %}
+
+{% block content %}
+</div> <!-- Close main-content to allow full-width hero -->
+<section class="hero">
+    <img src="{{ url_for('static', filename='img/hero.png') }}" alt="Travel" class="hero-img">
+    <div class="hero-content">
+        <h1>Where to next?</h1>
+        <p>Book flights, trains, buses, and hotels all in one place.</p>
+    </div>
+</section>
+<div class="main-content">
+
+<div class="glass-card" style="margin-top: -150px; padding: 3.5rem; max-width: 900px; margin-left: auto; margin-right: auto;">
+    <div class="tabs">
+        <div class="tab active" onclick="switchTab('transport')"><i class="fa-solid fa-plane"></i> Transport</div>
+        <div class="tab" onclick="switchTab('hotels')"><i class="fa-solid fa-hotel"></i> Hotels</div>
+    </div>
+
+    <!-- Transport Search Form -->
+    <div id="transport-search" class="search-section active">
+        <form action="{{ url_for('search.transport_results') }}" method="GET">
+            <div class="grid grid-3">
+                <div class="form-group">
+                    <label>Mode</label>
+                    <select name="type" class="form-control" required>
+                        <option value="Flight">Flight</option>
+                        <option value="Train">Train</option>
+                        <option value="Bus">Bus</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>From</label>
+                    <input type="text" name="origin" class="form-control" placeholder="City or Airport" required>
+                </div>
+                <div class="form-group">
+                    <label>To</label>
+                    <input type="text" name="destination" class="form-control" placeholder="City or Airport" required>
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>Date</label>
+                    <input type="date" name="date" class="form-control" required>
+                </div>
+                <div class="form-group" style="display: flex; align-items: flex-end;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Search Transport</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Hotel Search Form -->
+    <div id="hotels-search" class="search-section" style="display: none;">
+        <form action="{{ url_for('search.hotel_results') }}" method="GET">
+            <div class="grid grid-2">
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" name="location" class="form-control" placeholder="City" required>
+                </div>
+                <div class="form-group">
+                    <label>Category (Optional)</label>
+                    <select name="category" class="form-control">
+                        <option value="">Any Category</option>
+                        <option value="Luxury">Luxury</option>
+                        <option value="Family">Family</option>
+                        <option value="Budget">Budget</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-4" style="width: 100%;">Search Hotels</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.search-section').forEach(s => {
+            s.classList.remove('active');
+            s.style.display = 'none';
+        });
+        
+        if(tabId === 'transport') {
+            document.querySelectorAll('.tab')[0].classList.add('active');
+            document.getElementById('transport-search').classList.add('active');
+            document.getElementById('transport-search').style.display = 'block';
+        } else {
+            document.querySelectorAll('.tab')[1].classList.add('active');
+            document.getElementById('hotels-search').classList.add('active');
+            document.getElementById('hotels-search').style.display = 'block';
+        }
+    }
+</script>
+{% endblock %}

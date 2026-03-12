@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="glass-card" style="max-width: 500px; margin: 4rem auto; padding: 3rem;">
+    <h2 class="text-center mb-4" style="color: var(--dark); font-weight: 800; font-size: 2rem;">Create an Account</h2>
+    <p class="text-center mb-4" style="color: var(--gray); font-weight: 500;">Join TravelGo to book your next adventure</p>
+    
+    <form method="POST" action="{{ url_for('auth.register') }}">
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label for="name" style="font-weight: 700; color: var(--dark); margin-bottom: 0.5rem; display: block;">Full Name</label>
+            <input type="text" id="name" name="name" class="form-control" required placeholder="John Doe">
+        </div>
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label for="email" style="font-weight: 700; color: var(--dark); margin-bottom: 0.5rem; display: block;">Email Address</label>
+            <input type="email" id="email" name="email" class="form-control" required placeholder="you@example.com">
+        </div>
+        <div class="form-group" style="margin-bottom: 2rem;">
+            <label for="password" style="font-weight: 700; color: var(--dark); margin-bottom: 0.5rem; display: block;">Password</label>
+            <input type="password" id="password" name="password" class="form-control" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1rem;">Join TravelGo</button>
+    </form>
+    
+    <div class="text-center mt-4" style="margin-top: 2rem;">
+        <p style="color: var(--gray);">Already have an account? <a href="{{ url_for('auth.login') }}" style="color: var(--primary); font-weight: 700; text-decoration: none;">Login here</a></p>
+    </div>
+</div>
+{% endblock %}
